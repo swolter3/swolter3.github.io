@@ -1,0 +1,120 @@
+/* Rheinpump case, lower part: the decision lanes (#technik) and the business-case panel (#business).
+   Shared look comes from portfolio.css. */
+.rp .sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ---- Decision lanes: three questions, three ways through the workflow */
+.decide {padding-block:var(--space)}
+.decide .head {display:grid;grid-template-columns:1fr 1.15fr;gap:0 clamp(32px,7.6vw,124px);align-items:end}
+.decide .head .label {grid-column:1/-1}
+.decide h2 {margin:0}
+.lanes {margin-top:clamp(36px,4.6vw,64px)}
+.lanes ol {list-style:none;margin:0;padding:0}
+.lane .ask {background:var(--blue);color:white;padding:14px 18px;border-radius:18px 18px 2px 18px;font-weight:650;line-height:1.42}
+.stop {position:relative}
+.stop i {position:absolute;z-index:1;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--blue);color:white;font-style:normal;font-weight:800;font-size:1rem;line-height:1}
+.stop i svg {width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.stop b {display:block;font-weight:800;line-height:1.35}
+.stop span {display:block;font-size:.92rem;line-height:1.45;color:var(--body)}
+.stop.open i {background:white;color:var(--blue);box-shadow:inset 0 0 0 3px var(--blue)}
+.stop.halt i {background:var(--sun);color:var(--ink)}
+.stop.skip i {width:14px;height:14px;background:white;box-shadow:inset 0 0 0 2px #8ea3c4}
+.stop.skip b {font-weight:650;color:var(--body)}
+.who {color:var(--ink);padding:15px 20px 17px;border-radius:18px;line-height:1.45;border:2px solid var(--blue)}
+.who b {display:block;font-size:1.18rem;font-weight:800;letter-spacing:-.03em}
+.who span {font-size:.94rem}
+.who.bot {background:var(--blue);color:white}
+.who.human {background:var(--sun);border-color:var(--sun)}
+.notes {display:grid;grid-template-columns:1fr 1.15fr;gap:24px clamp(32px,7.6vw,124px);margin-top:clamp(28px,3.4vw,46px)}
+.notes p {margin:0}
+.notes strong {color:var(--ink)}
+
+@media(min-width:961px) {
+  .lanes-head,.lane {display:grid;grid-template-columns:minmax(0,3.1fr) minmax(0,2fr) minmax(0,2.5fr) minmax(0,2.6fr) minmax(0,3.1fr)}
+  .lanes-head {padding-bottom:16px;border-bottom:1px solid var(--line);font-size:.92rem;line-height:1.4;color:var(--body)}
+  .lanes-head b {display:block;font-size:1.05rem;color:var(--ink);font-weight:800}
+  .lanes-head div:not(:first-child,:last-child) {padding-left:30px}
+  .lane {align-items:start;padding-block:28px}
+  .lane+.lane {border-top:1px solid var(--line)}
+  .stops {display:contents}
+  .stop {padding:58px 8px 0 30px}
+  .stop small {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  /* The line runs from the question to the person or system that takes over. */
+  .stop::before {content:'';position:absolute;top:28px;left:0;right:0;height:4px;background:var(--blue)}
+  .stop i {top:15px;left:30px}
+  .stop.skip i {top:23px}
+  .stop.skip::before {height:0;top:29px;background:none;border-top:2px dashed #8ea3c4}
+  .stop.open::before,.stop.halt::before {right:auto;width:45px}
+  .stop.open::after {content:'';position:absolute;top:29px;left:60px;right:0;border-top:2px dashed #8ea3c4}
+  .stop.halt::after {content:'';position:absolute;top:28px;left:45px;right:0;height:4px;background:var(--sun)}
+}
+@media(max-width:960px) {
+  .lanes-head {display:none}
+  .lane+.lane {margin-top:32px;padding-top:32px;border-top:1px solid var(--line)}
+  .lane {max-width:560px}
+  .lane .ask {margin-left:8%}
+  .stops {padding:6px 0 0!important}
+  .stop {display:grid;grid-template-columns:5.2em minmax(0,1fr);align-items:baseline;padding:14px 0 6px 46px}
+  .stop span {grid-column:2}
+  .stop::before {content:'';position:absolute;left:13px;top:-6px;bottom:-6px;width:4px;background:var(--blue)}
+  .stop i {left:0;top:10px}
+  .stop.skip i {left:8px;top:18px}
+  .stop.skip::before,.stop.open::after {content:'';position:absolute;left:14px;top:26px;bottom:-6px;width:0;background:none;border-left:2px dashed #8ea3c4}
+  .stop.skip::before {top:0}
+  .stop.open::before {bottom:auto;height:22px}
+  .stop.halt::after {content:'';position:absolute;left:13px;top:26px;bottom:-6px;width:4px;background:var(--sun)}
+  .stop small {display:block;color:var(--body);font-size:.84rem}
+  .stop.gone {display:none}
+  .who {margin-top:10px}
+}
+@media(max-width:800px) {
+  .decide {padding-block:50px}
+  .decide .head,.notes {grid-template-columns:1fr}
+  .decide .head p:not(.label) {margin-top:20px}
+}
+
+/* ---- Business case: slider, value and costs share one scale (0 to 12 minutes = 0 to 453,600 EUR) */
+.calc {background:white;border-radius:24px;padding:clamp(22px,3vw,42px);min-width:0;font-variant-numeric:tabular-nums}
+.calc .tag {display:inline-block;margin:0 0 20px;padding:5px 13px;border-radius:20px;background:#fff0d3;color:#6b4600;font-size:.86rem;font-weight:750}
+.calc label {display:block;font-weight:750;line-height:1.35}
+.calc .minutes {margin:4px 0 0;font-size:clamp(2.7rem,5vw,4.3rem);font-weight:800;line-height:1.1;letter-spacing:-.055em;color:var(--blue)}
+.calc .minutes small {font-size:.42em;font-weight:800;letter-spacing:-.03em;color:inherit}
+/* The thumb is 28 px wide; the slider sticks out by half of it, so the thumb centre matches the bar ends. */
+.calc input {display:block;width:calc(100% + 28px);height:44px;margin:8px -14px 0;appearance:none;background:none}
+.calc input::-webkit-slider-runnable-track {height:6px;border-radius:6px;background:var(--line)}
+.calc input::-moz-range-track {height:6px;border-radius:6px;background:var(--line)}
+.calc input::-webkit-slider-thumb {appearance:none;width:28px;height:28px;margin-top:-11px;border:0;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px white,0 3px 12px 4px rgba(12,33,75,.22)}
+.calc input::-moz-range-thumb {width:28px;height:28px;border:0;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px white,0 3px 12px 4px rgba(12,33,75,.22)}
+.calc input:focus-visible {outline-offset:0;border-radius:24px}
+.plot {--even:46.561%;position:relative;padding:8px 0 34px}
+.plot .row {display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;margin:0;max-width:none;font-size:.94rem;line-height:1.4;color:var(--ink)}
+.plot .row+.track {margin:7px 0 18px}
+.plot .row b {font-weight:800}
+.plot .track {display:flex;height:26px;background:var(--sky);border-radius:4px;overflow:hidden}
+.plot .value {width:calc(var(--f)*100%);background:linear-gradient(90deg,var(--blue) var(--stop),var(--sun) var(--stop))}
+.plot .run {width:20.106%;background:var(--ink)}
+.plot .once {width:26.455%;background:#7f97bd}
+.plot .even {position:absolute;left:var(--even);top:0;bottom:26px;border-left:2px dashed var(--ink);transform:translateX(-1px)}
+.plot .even-label {position:absolute;left:var(--even);bottom:0;transform:translateX(-50%);max-width:none;margin:0;font-size:.86rem;font-weight:750;line-height:1.4;color:var(--ink);white-space:nowrap}
+.plot .row span,.plot .row b {position:relative;z-index:1;background:white}
+.plot .row span {padding-right:6px}.plot .row b {padding-left:6px}
+.plot .key {display:flex;flex-wrap:wrap;gap:2px 18px;margin:-8px 0 0;max-width:none;font-size:.86rem;line-height:1.5}
+.plot .key span {position:relative;z-index:1;background:white;padding-right:4px}
+.plot .key span::before {content:'';display:inline-block;width:10px;height:10px;margin-right:7px;border-radius:2px;background:var(--ink)}
+.plot .key span+span::before {background:#7f97bd}
+.calc .verdict {display:grid;align-items:center;min-height:3.9em;margin:18px 0 0;padding:.5em 0 .5em 18px;max-width:none;border-left:4px solid var(--line);color:var(--ink);font-size:1.12rem;font-weight:750;line-height:1.4}
+.calc .verdict.yes {border-color:var(--sun)}
+.calc dl {display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.calc dl div {display:flex;flex-direction:column}
+.calc dt {line-height:1.35;margin-bottom:6px}
+.calc dd {margin-top:auto;font-size:clamp(1.3rem,2vw,1.7rem);font-weight:800;line-height:1.2;letter-spacing:-.04em;white-space:nowrap}
+.calc .reset {min-height:44px;margin-top:14px;padding:0;border:0;background:none;font:inherit;font-size:.92rem;font-weight:750;color:var(--blue);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.calc .reset[hidden] {display:block;visibility:hidden}
+.fixed {font-size:.94rem}
+.rp .copy .fixed {margin-top:26px;padding-top:20px;border-top:1px solid #bdcce6}
+@media(max-width:480px) {
+  .calc {margin-inline:-6px;padding-inline:20px}
+  .calc dl {grid-template-columns:1fr;gap:0;padding-top:8px}
+  .calc dl div {flex-direction:row;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 0}
+  .calc dt {margin:0;font-size:.94rem}
+  .calc dd {margin:0}
+}
