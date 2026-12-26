@@ -1,0 +1,112 @@
+/* Job-Radar case. Shared look comes from portfolio.css; only the story, the score panel and the laptop view live here. */
+
+/* ---- Story: scenes on the left, one phone on the right. Without JS, with reduced motion or on very low screens
+   every scene simply keeps its own phone next to its text (html has no .live). */
+#abend .intro {padding-block:var(--space) clamp(36px,5vw,64px)}
+#abend .intro h2 {max-width:17ch}
+#abend .intro p:not(.label) {max-width:56ch}
+.band {background:var(--sky)}
+.scenes {list-style:none;margin:0;padding:0}
+.scene {display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:clamp(40px,7.6vw,124px);padding-block:clamp(40px,5vw,72px)}
+.scene .copy {max-width:31rem}
+.scene .label {display:flex;gap:10px;font-variant-numeric:tabular-nums}
+.scene h3 {font-size:clamp(1.75rem,2.9vw,2.8rem);letter-spacing:-.05em;margin-bottom:18px}
+.gain {margin-top:22px;padding-left:18px;border-left:3px solid var(--sun);color:var(--ink);font-weight:750}
+
+/* Phone. The screen is a window onto a 360 x 720 picture; when it is lower than the picture, case.js moves the
+   relevant part into view (--y) instead of shrinking the type. */
+.phone {--h:772px;width:min(100%,380px);margin-inline:auto}
+.phone .device {display:flex;flex-direction:column;height:var(--h);border:10px solid var(--ink);border-radius:46px;background:white;overflow:hidden;box-shadow:0 30px 60px -24px rgba(12,33,75,.35);isolation:isolate}
+.phone .clock {flex:none;display:flex;justify-content:space-between;align-items:center;height:30px;padding:4px 22px 0;font-size:.78rem;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.phone .clock::after {content:'';width:20px;height:9px;border-radius:3px;border:1.5px solid;background:linear-gradient(currentColor 0 0) 1px 50%/70% 5px no-repeat}
+.phone .view {position:relative;flex:1;min-height:0;container-type:size;overflow:hidden}
+.phone .pan {position:absolute;inset:0 0 auto;aspect-ratio:1/2;transform:translateY(calc(var(--y,0)*-200cqw))}
+.phone .pan img {position:absolute;inset:0;width:100%;height:100%}
+.phone figcaption {display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;min-height:44px;margin-top:14px;font-size:.94rem;line-height:1.3;font-weight:700;text-align:center;color:var(--ink)}
+.phone .back {display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:white;color:var(--blue);cursor:pointer}
+.phone .back:hover {background:var(--blue);color:white}
+.phone .back[hidden] {display:none}
+.phone .back+span {grid-column:2}
+.phone .back svg {width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* Tap targets sit exactly on the real button in the picture and never get smaller than 44 px. */
+.hot {position:absolute;padding:0;border:0;border-radius:40px;background:rgba(255,191,89,.16);box-shadow:0 0 0 3px var(--sun);cursor:pointer}
+.hot.block {border-radius:16px}
+.hot::before {content:'';position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
+.hot:hover {background:rgba(255,191,89,.34)}
+.phone .hot:focus-visible {outline:3px solid #d6700a;outline-offset:5px}
+.hot.down {left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;background:var(--ink);color:white;font:inherit;font-size:.94rem;font-weight:750;white-space:nowrap}
+.hot.down:hover {background:var(--blue)}
+.stage {display:none}
+.sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* Live: the phones move into one sticky stage and only the current scene's phone is shown. */
+.live .band .wrap {display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(40px,7.6vw,124px)}
+.live .scene {display:grid;grid-template-columns:1fr;gap:0;align-content:center;min-height:92svh;padding-block:40px}
+.live .scene .phone {display:none}
+.live .stage {display:grid;place-items:center;position:sticky;top:0;height:100svh;grid-row:1;grid-column:2;z-index:1}
+.live .scenes {grid-row:1;grid-column:1}
+.live .stage .phone {--h:min(772px,100svh - 110px);grid-area:1/1;visibility:hidden;opacity:0}
+.live .stage .phone.on {visibility:visible;opacity:1}
+.live .scene .copy {opacity:.38}
+.live .scene.on .copy {opacity:1}
+.live .steps-nav {position:absolute;right:0;top:50%;transform:translateY(-50%);display:grid;margin:0;padding:0;list-style:none}
+.steps-nav a {display:grid;place-items:center;width:32px;height:32px}
+.steps-nav a::before {content:'';width:9px;height:9px;border-radius:9px;background:#a9bcdc}
+.steps-nav a[aria-current]::before {height:26px;background:var(--blue)}
+
+@media(prefers-reduced-motion:no-preference) {
+  .live .stage .phone {transition:opacity .3s,visibility .3s}
+  .live .scene .copy {transition:opacity .3s}
+  .phone .pan {transition:transform .5s cubic-bezier(.3,.7,.3,1)}
+  .phone .pan img.in {animation:jr-in .28s ease-out}
+  .hot {animation:jr-pulse 1.8s ease-out infinite}
+  .steps-nav a::before {transition:height .25s,background .25s}
+  @keyframes jr-in {from {opacity:0}}
+  @keyframes jr-pulse {0% {box-shadow:0 0 0 3px var(--sun),0 0 0 3px rgba(255,191,89,.75)} 70%,100% {box-shadow:0 0 0 3px var(--sun),0 0 0 15px rgba(255,191,89,0)}}
+}
+
+/* ---- Score panel */
+.score {background:var(--sky);border-radius:16px;padding:clamp(22px,3.35vw,48px)}
+.score .total {display:flex;align-items:baseline;gap:14px}
+.score output {font-size:clamp(4rem,7vw,6.2rem);line-height:1;font-weight:800;letter-spacing:-.06em;color:var(--blue);font-variant-numeric:tabular-nums;min-width:1.75ch}
+.score .verdict {font-weight:750;color:var(--ink);line-height:1.35}
+.score .bar {position:relative;height:12px;margin:20px 0 34px;border-radius:12px;background:var(--line)}
+.score .bar i {display:block;height:100%;width:86%;border-radius:inherit;background:var(--blue)}
+.score .bar::after {content:'';position:absolute;left:75%;inset-block:-6px;border-left:3px solid var(--ink);box-shadow:0 0 0 2px var(--sky)}
+.score .bar span {position:absolute;left:75%;top:20px;transform:translateX(-50%);font-size:.84rem;font-weight:650;color:var(--body);white-space:nowrap}
+.score fieldset {border:0;margin:0;padding:0;min-width:0}
+.score legend {padding:0;margin-bottom:12px;font-weight:800;color:var(--ink)}
+.score .words {display:flex;flex-wrap:wrap;gap:9px}
+.score .words button {display:flex;align-items:center;gap:9px;min-height:44px;padding:8px 9px 8px 16px;border:1px solid var(--blue);border-radius:24px;background:var(--blue);color:white;font:inherit;font-size:.94rem;font-weight:750;cursor:pointer}
+.score .words b {min-width:34px;padding:3px 7px;border-radius:14px;background:rgba(255,255,255,.2);font-size:.84rem;font-variant-numeric:tabular-nums;text-align:center}
+.score .words [aria-pressed=false] {background:white;color:var(--ink);border-color:#8ea3c4}
+.score .words [aria-pressed=false] b {background:#fff0d3;color:#6b4600}
+.score .rest {margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-size:.94rem}
+@media(prefers-reduced-motion:no-preference) {.score .bar i {transition:width .35s ease-out}}
+
+/* ---- Laptop */
+#laptop .copy {max-width:52rem}
+#laptop .wrap {padding-block:var(--space)}
+#laptop figure {margin-top:clamp(28px,4vw,52px)}
+#laptop img {border:1px solid var(--line);border-radius:14px;box-shadow:0 30px 60px -34px rgba(12,33,75,.4)}
+
+@media(max-width:800px) {
+  .scene {grid-template-columns:1fr;gap:28px}
+  .live .band .wrap {display:block}
+  /* Phone screens: the stage takes the upper part, the text passes below it. svh keeps it still while the browser bar moves. */
+  .live .stage {height:62svh;margin-inline:calc(var(--pad)*-1);padding-top:10px;background:var(--sky);border-bottom:1px solid var(--line);place-items:start center}
+  .live .stage .phone {--h:calc(62svh - 66px);width:min(100% - 24px,372px)}
+  .live .stage .device {border-width:6px;border-radius:30px;box-shadow:none}
+  .live .stage .clock {height:24px;padding-inline:16px}
+  .live .stage figcaption {margin-top:5px}
+  .live .stage .back {background:none}
+  .live .steps-nav {display:none}
+  .live .scene {min-height:66svh;align-content:start;padding-block:26px 44px;scroll-margin-top:62svh}
+  .live .scene:last-child {min-height:38svh}
+  .scene h3 {margin-bottom:12px}
+  .scene .label {margin-bottom:10px}
+  .gain {margin-top:16px}
+  #abend .intro {padding-bottom:34px}
+  .score .bar {margin-bottom:38px}
+}
